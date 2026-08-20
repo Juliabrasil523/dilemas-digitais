@@ -1,161 +1,90 @@
-/* =========================================
-   MENU MOBILE
-========================================= */
+// ==============================
+// MENU MOBILE
+// ==============================
 
-const menuButton = document.getElementById("menuButton");
-const menu = document.getElementById("menu");
-
-menuButton.addEventListener("click", () => {
+function toggleMenu() {
+    const menu = document.querySelector(".nav-links");
 
     menu.classList.toggle("active");
-
-    if (menu.classList.contains("active")) {
-        menuButton.textContent = "✕";
-        menuButton.setAttribute("aria-label", "Fechar menu");
-    } else {
-        menuButton.textContent = "☰";
-        menuButton.setAttribute("aria-label", "Abrir menu");
-    }
-
-});
+}
 
 
-/* =========================================
-   FECHAR MENU AO CLICAR EM UM LINK
-========================================= */
+// Fecha o menu quando um link é clicado
 
-const menuLinks = document.querySelectorAll(".menu a");
-
-menuLinks.forEach(link => {
+document.querySelectorAll(".nav-links a").forEach(link => {
 
     link.addEventListener("click", () => {
 
-        menu.classList.remove("active");
-
-        menuButton.textContent = "☰";
-
-        menuButton.setAttribute("aria-label", "Abrir menu");
+        document
+            .querySelector(".nav-links")
+            .classList.remove("active");
 
     });
 
 });
 
 
-/* =========================================
-   VOTAÇÃO
-========================================= */
+// ==============================
+// PERGUNTAS PARA REFLEXÃO
+// ==============================
 
-const voteButtons = document.querySelectorAll(".vote");
-const voteResult = document.getElementById("voteResult");
+const questions = [
 
-voteButtons.forEach(button => {
+    "Se uma tecnologia pode prejudicar algumas pessoas, ela deveria ser utilizada mesmo assim?",
 
-    button.addEventListener("click", () => {
+    "Quem deve ser responsabilizado quando uma inteligência artificial toma uma decisão errada?",
 
-        voteButtons.forEach(btn => {
-            btn.classList.remove("selected");
-        });
+    "Até onde uma empresa deveria poder utilizar os dados pessoais dos seus usuários?",
 
-        button.classList.add("selected");
+    "A tecnologia deve ter limites definidos por governos?",
 
-        const answer = button.dataset.answer;
+    "É possível desenvolver tecnologia completamente livre de preconceitos?",
 
-        if (answer === "Sim") {
+    "Você aceitaria abrir mão de parte da sua privacidade em troca de mais segurança?",
 
-            voteResult.textContent =
-                "Sua resposta: sim. Uma conexão virtual pode ser verdadeira quando existe confiança, respeito e reciprocidade.";
+    "Quem deve decidir quais tecnologias são éticas: empresas, governos ou a sociedade?",
 
-        } else if (answer === "Depende") {
+    "Se algo é tecnicamente possível, isso significa que devemos fazer?",
 
-            voteResult.textContent =
-                "Sua resposta: depende. O meio digital não determina a profundidade de uma relação — as pessoas e suas atitudes fazem isso.";
+    "A inteligência artificial deveria tomar decisões importantes sozinha?",
 
-        } else {
-
-            voteResult.textContent =
-                "Sua resposta: mais superficiais. Algumas relações digitais podem realmente se limitar a interações rápidas e passageiras.";
-
-        }
-
-    });
-
-});
-
-
-/* =========================================
-   BOTÃO DE REFLEXÃO
-========================================= */
-
-const reflectionButton =
-    document.getElementById("reflectionButton");
-
-const reflectionMessage =
-    document.getElementById("reflectionMessage");
-
-const reflections = [
-
-    "Talvez a pergunta não seja quantas pessoas estão conectadas a você, mas quantas realmente estão presentes.",
-
-    "Uma tela pode aproximar duas pessoas, mas uma relação profunda precisa de confiança, tempo e reciprocidade.",
-
-    "Ter milhares de contatos não significa ter milhares de conexões.",
-
-    "A tecnologia pode criar a ponte. Quem decide atravessá-la somos nós.",
-
-    "Conectar-se é fácil. Construir uma relação verdadeira exige muito mais."
+    "Como podemos garantir que novas tecnologias beneficiem toda a sociedade?"
 ];
 
-reflectionButton.addEventListener("click", () => {
 
-    const randomIndex =
-        Math.floor(Math.random() * reflections.length);
+// ==============================
+// GERAR PERGUNTA
+// ==============================
 
-    reflectionMessage.textContent =
-        reflections[randomIndex];
+function generateQuestion() {
 
-    reflectionMessage.classList.add("show");
+    const questionBox =
+        document.getElementById("question");
 
-});
+    const random =
+        Math.floor(Math.random() * questions.length);
+
+    questionBox.style.opacity = "0";
+
+    setTimeout(() => {
+
+        questionBox.textContent =
+            questions[random];
+
+        questionBox.style.opacity = "1";
+
+    }, 250);
+}
 
 
-/* =========================================
-   ANIMAÇÃO AO ROLAR A PÁGINA
-========================================= */
+// ==============================
+// ANIMAÇÃO AO ROLAR A PÁGINA
+// ==============================
 
-const animatedElements = document.querySelectorAll(
-    ".card, .solution, .question, .section-heading"
-);
+const elements =
+    document.querySelectorAll(
+        ".principle, .example, .dilema-main"
+    );
+
 
 const observer = new IntersectionObserver(
-    entries => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.style.opacity = "1";
-                entry.target.style.transform = "translateY(0)";
-
-                observer.unobserve(entry.target);
-
-            }
-
-        });
-
-    },
-    {
-        threshold: 0.12
-    }
-);
-
-
-animatedElements.forEach(element => {
-
-    element.style.opacity = "0";
-    element.style.transform = "translateY(25px)";
-    element.style.transition =
-        "opacity 0.7s ease, transform 0.7s ease";
-
-    observer.observe(element);
-
-});

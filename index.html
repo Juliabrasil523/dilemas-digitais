@@ -4,139 +4,79 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="description"
-        content="Dilemas Digitais: relacionamentos virtuais, conexões reais ou relações superficiais?"
-    >
+    <title>Dilemas Digitais | Ética na Tecnologia</title>
 
-    <title>Dilemas Digitais | Relacionamentos Virtuais</title>
-
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sttle.css">
 </head>
 
 <body>
 
-    <!-- ================================
-         CABEÇALHO
-    ================================= -->
-
-    <header class="header">
-
+    <header>
         <nav class="navbar">
-
             <a href="#inicio" class="logo">
-                DILEMAS<span>DIGITAIS</span>
+                <span>&lt;/&gt;</span> Dilemas Digitais
             </a>
 
-            <button class="menu-button" id="menuButton" aria-label="Abrir menu">
-                ☰
-            </button>
-
-            <ul class="menu" id="menu">
-
-                <li>
-                    <a href="#inicio">Início</a>
-                </li>
-
-                <li>
-                    <a href="#dilema">Dilema</a>
-                </li>
-
-                <li>
-                    <a href="#conexoes">Conexões</a>
-                </li>
-
-                <li>
-                    <a href="#solucoes">Soluções</a>
-                </li>
-
-                <li>
-                    <a href="#reflexao">Reflexão</a>
-                </li>
-
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#dilema">O Dilema</a></li>
+                <li><a href="#solucao">Solução</a></li>
+                <li><a href="#reflexao">Reflexão</a></li>
             </ul>
 
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
         </nav>
-
     </header>
-
 
     <main>
 
-        <!-- ================================
-             HERO
-        ================================= -->
-
-        <section class="hero" id="inicio">
+        <!-- INÍCIO -->
+        <section id="inicio" class="hero">
 
             <div class="hero-content">
 
-                <p class="tag">
-                    DILEMAS DIGITAIS / 01
-                </p>
+                <div class="tag">
+                    DILEMAS DIGITAIS • 01
+                </div>
 
                 <h1>
-                    RELACIONAMENTOS
-                    <span>VIRTUAIS</span>
+                    Ética na
+                    <span>tecnologia.</span>
                 </h1>
 
-                <h2>
-                    Conexões reais ou relações superficiais?
-                </h2>
-
-                <p class="hero-description">
-                    A internet mudou a maneira como criamos amizades,
-                    relacionamentos e vínculos. Estamos mais conectados,
-                    mas isso significa que estamos realmente mais próximos?
+                <p>
+                    Nem tudo que é possível fazer com tecnologia
+                    é necessariamente correto.
                 </p>
 
-                <a href="#dilema" class="button">
-                    EXPLORAR O DILEMA ↓
+                <a href="#dilema" class="btn">
+                    Descobrir o dilema
+                    <span>→</span>
                 </a>
 
             </div>
 
+            <div class="hero-visual">
 
-            <div class="hero-art">
+                <div class="grid"></div>
 
-                <div class="glow"></div>
+                <div class="circle circle-1"></div>
+                <div class="circle circle-2"></div>
+                <div class="circle circle-3"></div>
 
-                <div class="phone">
+                <div class="central-card">
+                    <div class="question-mark">?</div>
+                    <p>É correto?</p>
+                </div>
 
-                    <div class="phone-header">
-                        <span>9:41</span>
-                        <span>● ● ●</span>
-                    </div>
+                <div class="floating-card card-one">
+                    <span>01</span>
+                    Privacidade
+                </div>
 
-                    <div class="profile">
-
-                        <div class="avatar">
-                            ♥
-                        </div>
-
-                        <div>
-                            <strong>Conexão</strong>
-                            <small>online agora</small>
-                        </div>
-
-                    </div>
-
-                    <div class="message received">
-                        Oi! Como foi seu dia?
-                    </div>
-
-                    <div class="message sent">
-                        Foi ótimo! E o seu?
-                    </div>
-
-                    <div class="message received">
-                        Melhor agora que estamos conversando.
-                    </div>
-
-                    <div class="typing">
-                        digitando...
-                    </div>
-
+                <div class="floating-card card-two">
+                    <span>02</span>
+                    Responsabilidade
                 </div>
 
             </div>
@@ -144,481 +84,229 @@
         </section>
 
 
-        <!-- ================================
-             DILEMA
-        ================================= -->
+        <!-- INTRODUÇÃO -->
+        <section class="intro">
 
-        <section class="dilema section" id="dilema">
+            <div class="section-number">01</div>
 
-            <div class="section-heading">
-
-                <p class="tag">
-                    O DILEMA
-                </p>
+            <div>
+                <p class="tag">TECNOLOGIA E SOCIEDADE</p>
 
                 <h2>
-                    ESTAR CONECTADO
-                    <span>É ESTAR PRÓXIMO?</span>
+                    A inovação também
+                    <span>precisa de limites.</span>
                 </h2>
 
-            </div>
-
-
-            <div class="dilema-text">
-
-                <p>
-                    Hoje podemos conversar com pessoas de qualquer lugar
-                    do mundo em poucos segundos. Criamos amizades,
-                    relacionamentos amorosos e comunidades inteiras
-                    através de telas.
+                <p class="intro-text">
+                    A tecnologia está presente em praticamente todos os
+                    aspectos da nossa vida. Inteligência artificial,
+                    reconhecimento facial, algoritmos e coleta de dados
+                    oferecem novas possibilidades, mas também criam
+                    questões éticas.
                 </p>
-
-                <p>
-                    Porém, a facilidade de criar conexões também pode
-                    fazer com que algumas relações se tornem rápidas,
-                    superficiais e descartáveis.
-                </p>
-
-                <p>
-                    O verdadeiro dilema não é simplesmente escolher
-                    entre relações virtuais ou presenciais. É entender
-                    <strong>como usamos a tecnologia para construir
-                    relações mais humanas.</strong>
-                </p>
-
             </div>
 
         </section>
 
 
-        <!-- ================================
-             CONEXÕES REAIS X SUPERFICIAIS
-        ================================= -->
-
-        <section class="conexoes section" id="conexoes">
+        <!-- DILEMA -->
+        <section id="dilema" class="dilema-section">
 
             <div class="section-heading">
+                <div>
+                    <p class="tag">O PROBLEMA</p>
+                    <h2>Qual é o dilema?</h2>
+                </div>
 
-                <p class="tag">
-                    DOIS LADOS
-                </p>
-
-                <h2>
-                    CONEXÕES REAIS
-                    <span>OU</span>
-                    RELAÇÕES SUPERFICIAIS?
-                </h2>
-
+                <span class="big-number">02</span>
             </div>
 
+            <div class="dilema-content">
 
-            <div class="cards">
+                <div class="dilema-main">
 
-                <!-- CONEXÕES REAIS -->
-
-                <article class="card real">
-
-                    <span class="card-number">
-                        01
-                    </span>
-
-                    <div class="card-icon">
-                        ♥
+                    <div class="icon-box">
+                        ⚖️
                     </div>
 
                     <h3>
-                        Conexões reais
+                        Nem tudo que podemos fazer
+                        <span>devemos fazer.</span>
                     </h3>
 
                     <p>
-                        Um relacionamento virtual pode ser verdadeiro
-                        quando existe confiança, respeito, empatia e
-                        interesse genuíno entre as pessoas.
+                        O avanço tecnológico permite criar ferramentas
+                        cada vez mais poderosas. Porém, quando uma nova
+                        tecnologia pode afetar a privacidade, a liberdade,
+                        a segurança ou a igualdade das pessoas, precisamos
+                        pensar nas consequências antes de utilizá-la.
                     </p>
 
-                    <ul>
-
-                        <li>
-                            Amizades à distância
-                        </li>
-
-                        <li>
-                            Relacionamentos amorosos
-                        </li>
-
-                        <li>
-                            Apoio emocional
-                        </li>
-
-                        <li>
-                            Comunidades e interesses em comum
-                        </li>
-
-                    </ul>
-
-                </article>
-
-
-                <!-- RELAÇÕES SUPERFICIAIS -->
-
-                <article class="card superficial">
-
-                    <span class="card-number">
-                        02
-                    </span>
-
-                    <div class="card-icon">
-                        ◇
-                    </div>
-
-                    <h3>
-                        Relações superficiais
-                    </h3>
-
-                    <p>
-                        Algumas interações digitais podem ser baseadas
-                        apenas em curtidas, aparência, popularidade ou
-                        conversas rápidas.
-                    </p>
-
-                    <ul>
-
-                        <li>
-                            Busca constante por aprovação
-                        </li>
-
-                        <li>
-                            Relações descartáveis
-                        </li>
-
-                        <li>
-                            Perfis idealizados
-                        </li>
-
-                        <li>
-                            Falta de contato verdadeiro
-                        </li>
-
-                    </ul>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================================
-             ESTATÍSTICAS / REFLEXÃO
-        ================================= -->
-
-        <section class="question-section">
-
-            <p class="tag">
-                PARE E PENSE
-            </p>
-
-            <h2>
-                QUANTAS DAS SUAS
-                <span>CONEXÕES SÃO REALMENTE PROFUNDAS?</span>
-            </h2>
-
-            <div class="question-grid">
-
-                <div class="question">
-                    <span>?</span>
-
-                    <p>
-                        Uma amizade virtual pode ser tão verdadeira
-                        quanto uma amizade presencial?
-                    </p>
                 </div>
 
-                <div class="question">
-                    <span>?</span>
 
-                    <p>
-                        Ter muitos seguidores significa estar
-                        realmente conectado?
-                    </p>
-                </div>
+                <div class="examples">
 
-                <div class="question">
-                    <span>?</span>
-
-                    <p>
-                        Somos nós mesmos nas redes ou mostramos
-                        apenas uma versão idealizada?
-                    </p>
-                </div>
-
-                <div class="question">
-                    <span>?</span>
-
-                    <p>
-                        A tecnologia aproxima as pessoas ou apenas
-                        muda a forma como estamos distantes?
-                    </p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================================
-             SOLUÇÕES
-        ================================= -->
-
-        <section class="solucoes section" id="solucoes">
-
-            <div class="section-heading">
-
-                <p class="tag">
-                    POSSÍVEIS SOLUÇÕES
-                </p>
-
-                <h2>
-                    COMO TER RELAÇÕES
-                    <span>MAIS SAUDÁVEIS?</span>
-                </h2>
-
-                <p class="heading-description">
-                    A tecnologia não precisa ser o problema.
-                    Podemos aprender a utilizá-la de maneira
-                    mais consciente para fortalecer nossas relações.
-                </p>
-
-            </div>
-
-
-            <div class="solutions-grid">
-
-                <!-- SOLUÇÃO 01 -->
-
-                <article class="solution">
-
-                    <div class="solution-top">
+                    <div class="example">
                         <span>01</span>
-                        <div>💬</div>
+                        <div>
+                            <h4>Inteligência Artificial</h4>
+                            <p>
+                                Uma IA pode tomar decisões importantes,
+                                mas quem responde quando ela erra?
+                            </p>
+                        </div>
                     </div>
 
-                    <h3>
-                        Tenha conversas de verdade
-                    </h3>
-
-                    <p>
-                        Não limite seus relacionamentos a curtidas,
-                        emojis e mensagens rápidas. Demonstre interesse,
-                        faça perguntas e realmente escute a outra pessoa.
-                    </p>
-
-                </article>
-
-
-                <!-- SOLUÇÃO 02 -->
-
-                <article class="solution">
-
-                    <div class="solution-top">
+                    <div class="example">
                         <span>02</span>
-                        <div>🤝</div>
+                        <div>
+                            <h4>Reconhecimento facial</h4>
+                            <p>
+                                A segurança pode aumentar, mas até onde
+                                devemos permitir a vigilância?
+                            </p>
+                        </div>
                     </div>
 
-                    <h3>
-                        Valorize o contato presencial
-                    </h3>
-
-                    <p>
-                        Sempre que for possível e seguro, encontre as
-                        pessoas pessoalmente. Experiências compartilhadas
-                        ajudam a fortalecer os vínculos.
-                    </p>
-
-                </article>
-
-
-                <!-- SOLUÇÃO 03 -->
-
-                <article class="solution">
-
-                    <div class="solution-top">
+                    <div class="example">
                         <span>03</span>
-                        <div>🪞</div>
+                        <div>
+                            <h4>Dados pessoais</h4>
+                            <p>
+                                Empresas podem utilizar nossos dados,
+                                mas devemos ter controle sobre eles.
+                            </p>
+                        </div>
                     </div>
 
-                    <h3>
-                        Seja autêntico
-                    </h3>
+                </div>
 
-                    <p>
-                        Não tente construir uma versão perfeita de você
-                        nas redes. Relações mais profundas começam quando
-                        existe espaço para mostrar quem realmente somos.
-                    </p>
+            </div>
 
-                </article>
+        </section>
 
 
-                <!-- SOLUÇÃO 04 -->
+        <!-- SOLUÇÃO -->
+        <section id="solucao" class="solution-section">
 
-                <article class="solution">
+            <div class="solution-header">
 
-                    <div class="solution-top">
-                        <span>04</span>
-                        <div>⏳</div>
-                    </div>
+                <div>
+                    <p class="tag">UMA POSSÍVEL SOLUÇÃO</p>
 
-                    <h3>
-                        Estabeleça limites
-                    </h3>
+                    <h2>
+                        Tecnologia com
+                        <span>responsabilidade.</span>
+                    </h2>
+                </div>
 
-                    <p>
-                        Estar online o tempo inteiro não significa estar
-                        presente. Separe momentos para desconectar das
-                        telas e dedicar atenção às pessoas.
-                    </p>
-
-                </article>
-
-
-                <!-- SOLUÇÃO 05 -->
-
-                <article class="solution">
-
-                    <div class="solution-top">
-                        <span>05</span>
-                        <div>❤️</div>
-                    </div>
-
-                    <h3>
-                        Priorize qualidade
-                    </h3>
-
-                    <p>
-                        Ter milhares de contatos não é o mesmo que ter
-                        relações significativas. Valorize as pessoas que
-                        realmente fazem parte da sua vida.
-                    </p>
-
-                </article>
-
-
-                <!-- SOLUÇÃO 06 -->
-
-                <article class="solution">
-
-                    <div class="solution-top">
-                        <span>06</span>
-                        <div>🧠</div>
-                    </div>
-
-                    <h3>
-                        Use a tecnologia com consciência
-                    </h3>
-
-                    <p>
-                        Antes de publicar, responder ou compartilhar algo,
-                        pense no impacto que suas ações podem causar
-                        nas outras pessoas.
-                    </p>
-
-                </article>
+                <div class="section-number">03</div>
 
             </div>
 
 
-            <!-- FRASE DA SOLUÇÃO -->
-
-            <div class="solution-highlight">
+            <div class="solution-text">
 
                 <p>
-                    A solução não é abandonar a tecnologia.
+                    Uma possível solução é criar e seguir regras éticas
+                    para o desenvolvimento e uso de novas tecnologias,
+                    considerando seus impactos sociais.
                 </p>
 
-                <strong>
-                    É fazer com que ela aproxime pessoas
-                    sem substituir a conexão humana.
-                </strong>
+            </div>
+
+
+            <div class="principles">
+
+                <div class="principle">
+                    <div class="principle-icon">🔐</div>
+
+                    <span>01</span>
+
+                    <h3>Privacidade</h3>
+
+                    <p>
+                        Proteger os dados pessoais e garantir que as
+                        pessoas saibam como suas informações são utilizadas.
+                    </p>
+                </div>
+
+
+                <div class="principle">
+                    <div class="principle-icon">⚖️</div>
+
+                    <span>02</span>
+
+                    <h3>Justiça</h3>
+
+                    <p>
+                        Desenvolver tecnologias que não discriminem
+                        pessoas ou grupos sociais.
+                    </p>
+                </div>
+
+
+                <div class="principle">
+                    <div class="principle-icon">👤</div>
+
+                    <span>03</span>
+
+                    <h3>Responsabilidade</h3>
+
+                    <p>
+                        Garantir que exista responsabilidade humana
+                        pelas decisões tomadas com auxílio da tecnologia.
+                    </p>
+                </div>
+
+
+                <div class="principle">
+                    <div class="principle-icon">🛡️</div>
+
+                    <span>04</span>
+
+                    <h3>Segurança</h3>
+
+                    <p>
+                        Testar novas tecnologias e reduzir riscos antes
+                        que elas sejam utilizadas em larga escala.
+                    </p>
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- ================================
-             INTERAÇÃO
-        ================================= -->
-
-        <section class="interactive">
-
-            <p class="tag">
-                SUA OPINIÃO
-            </p>
-
-            <h2>
-                PARA VOCÊ, RELACIONAMENTOS
-                VIRTUAIS SÃO REAIS?
-            </h2>
-
-            <div class="vote-buttons">
-
-                <button class="vote" data-answer="Sim">
-                    SIM, PODEM SER REAIS
-                </button>
-
-                <button class="vote" data-answer="Depende">
-                    DEPENDE DA RELAÇÃO
-                </button>
-
-                <button class="vote" data-answer="Não">
-                    SÃO MAIS SUPERFICIAIS
-                </button>
-
-            </div>
-
-            <p id="voteResult" class="vote-result"></p>
-
-        </section>
-
-
-        <!-- ================================
-             REFLEXÃO FINAL
-        ================================= -->
-
-        <section class="reflexao section" id="reflexao">
-
-            <div class="reflection-number">
-                04
-            </div>
+        <!-- REFLEXÃO -->
+        <section id="reflexao" class="reflection">
 
             <div class="reflection-content">
 
-                <p class="tag">
-                    REFLEXÃO FINAL
-                </p>
+                <p class="tag">04 • PARA REFLETIR</p>
+
+                <div class="quote-mark">“</div>
 
                 <h2>
-                    NUNCA ESTIVEMOS TÃO
-                    <span>CONECTADOS.</span>
+                    A tecnologia deve servir
+                    <span>às pessoas.</span>
                 </h2>
 
                 <p>
-                    Mas conexão não é apenas estar online.
-                    Uma relação verdadeira depende de confiança,
-                    respeito, empatia, presença e reciprocidade.
+                    O futuro digital não depende apenas de novas invenções.
+                    Ele também depende das escolhas que fazemos ao criar,
+                    utilizar e regulamentar essas tecnologias.
                 </p>
 
-                <blockquote>
-                    “Estar conectado com alguém não significa
-                    necessariamente estar próximo.”
-                </blockquote>
-
-                <button class="reflection-button" id="reflectionButton">
-                    CLIQUE PARA UMA REFLEXÃO
+                <button class="reflection-btn" onclick="generateQuestion()">
+                    Gerar uma pergunta
+                    <span>↗</span>
                 </button>
 
-                <p id="reflectionMessage" class="reflection-message"></p>
+                <div id="question" class="question-box">
+                    Clique no botão para começar uma reflexão.
+                </div>
 
             </div>
 
@@ -627,23 +315,26 @@
     </main>
 
 
-    <!-- ================================
-         RODAPÉ
-    ================================= -->
-
+    <!-- RODAPÉ -->
     <footer>
 
-        <div class="logo">
-            DILEMAS<span>DIGITAIS</span>
+        <div class="footer-content">
+
+            <div class="logo">
+                <span>&lt;/&gt;</span> Dilemas Digitais
+            </div>
+
+            <p>
+                Ética, tecnologia e responsabilidade para o futuro.
+            </p>
+
+            <div class="footer-line"></div>
+
+            <small>
+                © 2026 Dilemas Digitais
+            </small>
+
         </div>
-
-        <p>
-            Questione. Reflita. Conecte-se.
-        </p>
-
-        <p>
-            © 2026 Dilemas Digitais
-        </p>
 
     </footer>
 
