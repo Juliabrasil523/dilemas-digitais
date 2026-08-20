@@ -2,18 +2,29 @@
 
 
 /* =========================================
-   CONFIGURAÇÕES GERAIS
+   VARIÁVEIS
 ========================================= */
 
 :root {
-    --preto: #080808;
-    --preto-claro: #111111;
-    --cinza-escuro: #1b1b1b;
-    --cinza: #9b9b9b;
-    --branco: #f4f2ea;
-    --verde: #b8ff38;
-    --borda: #292929;
+    --black: #070707;
+    --black-light: #111111;
+    --card: #151515;
+
+    --white: #f4f1e8;
+    --gray: #999999;
+
+    --green: #b8ff38;
+    --green-dark: #708f2d;
+
+    --red: #ff5050;
+
+    --border: #292929;
 }
+
+
+/* =========================================
+   RESET
+========================================= */
 
 * {
     margin: 0;
@@ -26,8 +37,8 @@ html {
 }
 
 body {
-    background: var(--preto);
-    color: var(--branco);
+    background: var(--black);
+    color: var(--white);
 
     font-family: "Space Grotesk", sans-serif;
 
@@ -35,16 +46,20 @@ body {
 }
 
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
 }
 
 
 /* =========================================
-   CABEÇALHO
+   HEADER
 ========================================= */
 
-header {
+.header {
     position: fixed;
 
     top: 0;
@@ -54,11 +69,11 @@ header {
 
     z-index: 1000;
 
-    background: rgba(8, 8, 8, 0.88);
+    background: rgba(7, 7, 7, 0.9);
 
     backdrop-filter: blur(15px);
 
-    border-bottom: 1px solid var(--borda);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .navbar {
@@ -86,31 +101,45 @@ header {
 }
 
 .logo span {
-    color: var(--verde);
+    color: var(--green);
 }
 
 .menu {
     display: flex;
 
-    gap: 30px;
+    gap: 28px;
 
     list-style: none;
 
     font-family: "DM Mono", monospace;
 
-    font-size: 11px;
+    font-size: 10px;
 
     text-transform: uppercase;
 }
 
 .menu a {
-    color: var(--cinza);
+    color: var(--gray);
 
     transition: 0.3s;
 }
 
 .menu a:hover {
-    color: var(--verde);
+    color: var(--green);
+}
+
+.menu-button {
+    display: none;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--white);
+
+    font-size: 25px;
+
+    cursor: pointer;
 }
 
 
@@ -118,34 +147,52 @@ header {
    CLASSES GERAIS
 ========================================= */
 
-.categoria {
-    color: var(--verde);
+.section {
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 130px 30px;
+}
+
+.tag {
+    color: var(--green);
 
     font-family: "DM Mono", monospace;
 
-    font-size: 11px;
+    font-size: 10px;
 
     letter-spacing: 2px;
 
     margin-bottom: 20px;
 }
 
-.titulo-secao {
-    margin-bottom: 60px;
+.section-heading {
+    margin-bottom: 65px;
 }
 
-.titulo-secao h2 {
-    max-width: 900px;
+.section-heading h2 {
+    max-width: 950px;
 
-    font-size: clamp(42px, 6vw, 75px);
+    font-size: clamp(45px, 6vw, 75px);
 
-    line-height: 0.98;
+    line-height: 0.95;
 
     letter-spacing: -4px;
 }
 
-.titulo-secao h2 span {
-    color: var(--verde);
+.section-heading h2 span {
+    color: var(--green);
+}
+
+.heading-description {
+    max-width: 650px;
+
+    margin-top: 25px;
+
+    color: var(--gray);
+
+    font-size: 17px;
 }
 
 
@@ -164,14 +211,16 @@ header {
 
     display: grid;
 
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 1.15fr 0.85fr;
 
     align-items: center;
 
-    gap: 80px;
+    gap: 70px;
 }
 
-.hero-text h1 {
+.hero-content h1 {
+    max-width: 750px;
+
     font-size: clamp(55px, 8vw, 100px);
 
     line-height: 0.88;
@@ -181,56 +230,60 @@ header {
     margin-bottom: 25px;
 }
 
-.hero-text h1 span {
-    color: var(--verde);
+.hero-content h1 span {
+    display: block;
+
+    color: var(--green);
 }
 
-.subtitulo {
+.hero-content h2 {
     font-size: 25px;
-
-    font-weight: 600;
 
     margin-bottom: 25px;
 }
 
-.descricao {
+.hero-description {
     max-width: 580px;
 
-    color: var(--cinza);
+    color: var(--gray);
 
     font-size: 17px;
 
     margin-bottom: 35px;
 }
 
-.botao {
+.button {
     display: inline-block;
 
     padding: 14px 22px;
 
-    border: 1px solid var(--verde);
+    border: 1px solid var(--green);
 
-    color: var(--verde);
+    color: var(--green);
+
+    background: transparent;
 
     font-family: "DM Mono", monospace;
 
-    font-size: 11px;
+    font-size: 10px;
+
+    cursor: pointer;
 
     transition: 0.3s;
 }
 
-.botao:hover {
-    background: var(--verde);
+.button:hover {
+    background: var(--green);
 
     color: #000;
 }
 
 
 /* =========================================
-   VISUAL DO CELULAR
+   CELULAR / HERO ART
 ========================================= */
 
-.hero-visual {
+.hero-art {
     position: relative;
 
     min-height: 500px;
@@ -240,35 +293,27 @@ header {
     justify-content: center;
 
     align-items: center;
-
-    overflow: hidden;
 }
 
-.circle {
+.glow {
     position: absolute;
+
+    width: 330px;
+    height: 330px;
 
     border-radius: 50%;
 
     border: 1px solid rgba(184, 255, 56, 0.4);
-}
 
-.circle1 {
-    width: 500px;
-    height: 500px;
-}
-
-.circle2 {
-    width: 380px;
-    height: 380px;
-}
-
-.circle3 {
-    width: 260px;
-    height: 260px;
+    box-shadow:
+        0 0 0 45px rgba(184, 255, 56, 0.03),
+        0 0 0 90px rgba(184, 255, 56, 0.02);
 }
 
 .phone {
     position: relative;
+
+    z-index: 2;
 
     width: 245px;
 
@@ -283,22 +328,20 @@ header {
     border-radius: 35px;
 
     box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.7),
+        0 30px 80px rgba(0, 0, 0, 0.8),
         0 0 50px rgba(184, 255, 56, 0.08);
-
-    z-index: 2;
 }
 
-.phone-top {
+.phone-header {
     display: flex;
 
     justify-content: space-between;
 
+    color: var(--gray);
+
     font-family: "DM Mono", monospace;
 
     font-size: 8px;
-
-    color: var(--cinza);
 
     margin-bottom: 25px;
 }
@@ -312,7 +355,7 @@ header {
 
     padding-bottom: 18px;
 
-    border-bottom: 1px solid var(--borda);
+    border-bottom: 1px solid var(--border);
 }
 
 .avatar {
@@ -325,11 +368,9 @@ header {
 
     border-radius: 50%;
 
-    background: var(--verde);
+    background: var(--green);
 
     color: #000;
-
-    font-size: 18px;
 }
 
 .profile strong {
@@ -339,7 +380,7 @@ header {
 }
 
 .profile small {
-    color: var(--verde);
+    color: var(--green);
 
     font-size: 9px;
 }
@@ -351,19 +392,19 @@ header {
 
     margin-top: 18px;
 
-    font-size: 9px;
-
     border-radius: 12px;
+
+    font-size: 9px;
 }
 
 .received {
-    background: #242424;
+    background: #252525;
 }
 
 .sent {
     margin-left: auto;
 
-    background: var(--verde);
+    background: var(--green);
 
     color: #000;
 }
@@ -371,7 +412,7 @@ header {
 .typing {
     margin-top: 20px;
 
-    color: var(--cinza);
+    color: var(--gray);
 
     font-family: "DM Mono", monospace;
 
@@ -384,41 +425,31 @@ header {
 ========================================= */
 
 .dilema {
-    max-width: 1200px;
-
-    margin: auto;
-
-    padding: 130px 30px;
-
-    border-top: 1px solid var(--borda);
+    border-top: 1px solid var(--border);
 }
 
-.texto-dilema {
+.dilema-text {
     max-width: 850px;
 
     margin-left: auto;
 }
 
-.texto-dilema p {
-    color: var(--cinza);
+.dilema-text p {
+    color: var(--gray);
 
-    font-size: 19px;
+    font-size: 18px;
 
     margin-bottom: 25px;
+}
+
+.dilema-text strong {
+    color: var(--white);
 }
 
 
 /* =========================================
    CARDS
 ========================================= */
-
-.conexoes {
-    max-width: 1200px;
-
-    margin: auto;
-
-    padding: 100px 30px 140px;
-}
 
 .cards {
     display: grid;
@@ -435,40 +466,39 @@ header {
 
     padding: 40px;
 
-    border: 1px solid var(--borda);
+    background: var(--card);
 
-    background: var(--preto-claro);
+    border: 1px solid var(--border);
 
     transition: 0.4s;
 }
 
 .card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-7px);
 }
 
 .card.real:hover {
-    border-color: var(--verde);
+    border-color: var(--green);
 }
 
 .card.superficial:hover {
-    border-color: #ff4f4f;
+    border-color: var(--red);
 }
 
-.numero {
+.card-number {
     position: absolute;
 
-    top: 30px;
-
+    top: 25px;
     right: 30px;
-
-    font-family: "DM Mono", monospace;
 
     color: #555;
 
-    font-size: 12px;
+    font-family: "DM Mono", monospace;
+
+    font-size: 11px;
 }
 
-.icone {
+.card-icon {
     width: 60px;
     height: 60px;
 
@@ -476,63 +506,61 @@ header {
 
     place-items: center;
 
-    border: 1px solid var(--verde);
+    margin-bottom: 60px;
+
+    border: 1px solid var(--green);
 
     border-radius: 50%;
 
-    color: var(--verde);
+    color: var(--green);
 
-    font-size: 25px;
-
-    margin-bottom: 60px;
+    font-size: 23px;
 }
 
-.superficial .icone {
-    color: #ff4f4f;
+.superficial .card-icon {
+    border-color: var(--red);
 
-    border-color: #ff4f4f;
+    color: var(--red);
 }
 
 .card h3 {
     font-size: 30px;
 
-    margin-bottom: 20px;
-
-    letter-spacing: -1px;
+    margin-bottom: 18px;
 }
 
 .card p {
-    color: var(--cinza);
+    color: var(--gray);
 
-    font-size: 15px;
+    font-size: 14px;
 
     margin-bottom: 30px;
 }
 
 .card ul {
     list-style: none;
+}
+
+.card li {
+    padding: 9px 0;
+
+    border-top: 1px solid var(--border);
 
     color: #d0d0d0;
 
     font-size: 13px;
 }
 
-.card li {
-    padding: 8px 0;
-
-    border-top: 1px solid var(--borda);
-}
-
 .card li::before {
     content: "→";
 
-    color: var(--verde);
+    color: var(--green);
 
     margin-right: 10px;
 }
 
 .superficial li::before {
-    color: #ff4f4f;
+    color: var(--red);
 }
 
 
@@ -540,42 +568,42 @@ header {
    PERGUNTAS
 ========================================= */
 
-.perguntas {
+.question-section {
     padding: 130px 30px;
 
-    background: var(--verde);
+    background: var(--green);
 
     color: #080808;
 }
 
-.perguntas > * {
+.question-section > * {
     max-width: 1200px;
 
     margin-left: auto;
     margin-right: auto;
 }
 
-.perguntas .categoria {
+.question-section .tag {
     color: #3c481e;
 }
 
-.perguntas h2 {
+.question-section h2 {
     max-width: 1000px;
 
     font-size: clamp(45px, 7vw, 90px);
 
-    line-height: 0.92;
+    line-height: 0.9;
 
     letter-spacing: -5px;
 
     margin-bottom: 70px;
 }
 
-.perguntas h2 span {
-    color: #5d6d31;
+.question-section h2 span {
+    color: #59692c;
 }
 
-.perguntas-grid {
+.question-grid {
     display: grid;
 
     grid-template-columns: repeat(2, 1fr);
@@ -587,19 +615,19 @@ header {
     border: 1px solid #080808;
 }
 
-.pergunta {
+.question {
     min-height: 170px;
 
     padding: 30px;
 
-    background: var(--verde);
+    background: var(--green);
 
     display: flex;
 
     gap: 20px;
 }
 
-.pergunta span {
+.question > span {
     width: 30px;
     height: 30px;
 
@@ -616,10 +644,183 @@ header {
     font-family: "DM Mono", monospace;
 }
 
-.pergunta p {
-    font-size: 16px;
+.question p {
+    font-size: 15px;
 
     font-weight: 500;
+}
+
+
+/* =========================================
+   SOLUÇÕES
+========================================= */
+
+.solucoes {
+    border-top: 1px solid var(--border);
+}
+
+.solutions-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.solution {
+    min-height: 300px;
+
+    padding: 30px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    transition: 0.3s;
+}
+
+.solution:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--green);
+}
+
+.solution-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 45px;
+}
+
+.solution-top span {
+    color: var(--green);
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 11px;
+}
+
+.solution-top div {
+    font-size: 25px;
+}
+
+.solution h3 {
+    font-size: 21px;
+
+    margin-bottom: 15px;
+}
+
+.solution p {
+    color: var(--gray);
+
+    font-size: 13px;
+}
+
+.solution-highlight {
+    margin-top: 40px;
+
+    padding: 45px 30px;
+
+    background: var(--green);
+
+    color: #080808;
+
+    text-align: center;
+}
+
+.solution-highlight p {
+    font-size: 20px;
+}
+
+.solution-highlight strong {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 25px;
+}
+
+
+/* =========================================
+   INTERAÇÃO
+========================================= */
+
+.interactive {
+    padding: 110px 30px;
+
+    text-align: center;
+
+    background: #101010;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.interactive h2 {
+    max-width: 850px;
+
+    margin: 0 auto 45px;
+
+    font-size: clamp(35px, 5vw, 60px);
+
+    line-height: 1;
+
+    letter-spacing: -3px;
+}
+
+.vote-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.vote {
+    padding: 14px 18px;
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+
+    color: var(--white);
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 10px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.vote:hover {
+    border-color: var(--green);
+
+    color: var(--green);
+}
+
+.vote.selected {
+    background: var(--green);
+
+    border-color: var(--green);
+
+    color: #000;
+}
+
+.vote-result {
+    min-height: 25px;
+
+    margin-top: 25px;
+
+    color: var(--green);
+
+    font-weight: 600;
 }
 
 
@@ -628,12 +829,6 @@ header {
 ========================================= */
 
 .reflexao {
-    max-width: 1200px;
-
-    margin: auto;
-
-    padding: 150px 30px;
-
     display: grid;
 
     grid-template-columns: 150px 1fr;
@@ -641,19 +836,19 @@ header {
     gap: 40px;
 }
 
-.reflexao-numero {
+.reflection-number {
+    color: var(--green);
+
     font-family: "DM Mono", monospace;
 
-    color: var(--verde);
-
-    font-size: 13px;
+    font-size: 12px;
 }
 
-.reflexao-conteudo {
+.reflection-content {
     max-width: 800px;
 }
 
-.reflexao h2 {
+.reflection-content h2 {
     font-size: clamp(50px, 7vw, 90px);
 
     line-height: 0.9;
@@ -663,35 +858,77 @@ header {
     margin-bottom: 40px;
 }
 
-.reflexao h2 span {
-    color: var(--verde);
+.reflection-content h2 span {
+    color: var(--green);
 }
 
-.reflexao-conteudo > p:not(.categoria) {
-    max-width: 650px;
+.reflection-content > p:not(.tag):not(.reflection-message) {
+    color: var(--gray);
 
-    color: var(--cinza);
-
-    font-size: 19px;
+    font-size: 18px;
 }
 
 blockquote {
-    margin-top: 45px;
+    margin-top: 40px;
 
     padding-left: 25px;
 
-    border-left: 2px solid var(--verde);
+    border-left: 2px solid var(--green);
 
-    font-size: 24px;
+    font-size: 23px;
 
     font-weight: 600;
 
     line-height: 1.3;
 }
 
+.reflection-button {
+    margin-top: 40px;
+
+    padding: 14px 20px;
+
+    border: 1px solid var(--green);
+
+    background: transparent;
+
+    color: var(--green);
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 10px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.reflection-button:hover {
+    background: var(--green);
+
+    color: #000;
+}
+
+.reflection-message {
+    max-width: 600px;
+
+    margin-top: 20px;
+
+    color: var(--green);
+
+    font-size: 16px;
+
+    opacity: 0;
+
+    transition: 0.5s;
+}
+
+.reflection-message.show {
+    opacity: 1;
+}
+
 
 /* =========================================
-   RODAPÉ
+   FOOTER
 ========================================= */
 
 footer {
@@ -701,7 +938,7 @@ footer {
 
     padding: 50px 30px;
 
-    border-top: 1px solid var(--borda);
+    border-top: 1px solid var(--border);
 
     display: grid;
 
@@ -709,7 +946,7 @@ footer {
 
     align-items: center;
 
-    color: var(--cinza);
+    color: var(--gray);
 }
 
 footer p {
@@ -718,7 +955,7 @@ footer p {
     font-size: 10px;
 }
 
-.copyright {
+footer p:last-child {
     text-align: right;
 }
 
@@ -727,25 +964,15 @@ footer p {
    RESPONSIVIDADE
 ========================================= */
 
-@media (max-width: 850px) {
-
-    .menu {
-        display: none;
-    }
+@media (max-width: 900px) {
 
     .hero {
         grid-template-columns: 1fr;
 
         padding-top: 130px;
-
-        gap: 50px;
     }
 
-    .hero-text h1 {
-        letter-spacing: -4px;
-    }
-
-    .hero-visual {
+    .hero-art {
         min-height: 450px;
     }
 
@@ -753,34 +980,55 @@ footer p {
         grid-template-columns: 1fr;
     }
 
-    .perguntas-grid {
+    .solutions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .question-grid {
         grid-template-columns: 1fr;
     }
 
     .reflexao {
         grid-template-columns: 1fr;
-
-        gap: 20px;
-    }
-
-    footer {
-        grid-template-columns: 1fr;
-
-        gap: 20px;
-
-        text-align: center;
-    }
-
-    .copyright {
-        text-align: center;
     }
 }
 
 
-@media (max-width: 500px) {
+@media (max-width: 650px) {
 
     .navbar {
+        height: 70px;
+
         padding: 0 20px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .menu {
+        position: absolute;
+
+        top: 70px;
+        left: 0;
+
+        width: 100%;
+
+        padding: 25px;
+
+        background: #0b0b0b;
+
+        border-bottom: 1px solid var(--border);
+
+        display: none;
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    .menu.active {
+        display: flex;
     }
 
     .hero {
@@ -788,69 +1036,52 @@ footer p {
         padding-right: 20px;
     }
 
-    .hero-text h1 {
+    .hero-content h1 {
         font-size: 55px;
 
         letter-spacing: -3px;
     }
 
-    .subtitulo {
+    .hero-content h2 {
         font-size: 20px;
     }
 
-    .hero-visual {
-        min-height: 400px;
-    }
-
-    .phone {
-        width: 215px;
-
-        min-height: 390px;
-    }
-
-    .circle1 {
-        width: 380px;
-        height: 380px;
-    }
-
-    .circle2 {
-        width: 290px;
-        height: 290px;
-    }
-
-    .circle3 {
-        width: 200px;
-        height: 200px;
-    }
-
-    .dilema,
-    .conexoes,
-    .reflexao {
+    .section {
         padding-left: 20px;
         padding-right: 20px;
     }
 
-    .titulo-secao h2 {
+    .section-heading h2 {
         letter-spacing: -2px;
     }
 
-    .card {
-        padding: 25px;
-
-        min-height: 480px;
+    .solutions-grid {
+        grid-template-columns: 1fr;
     }
 
-    .perguntas {
+    .question-section {
         padding-left: 20px;
         padding-right: 20px;
     }
 
-    .perguntas h2 {
+    .question-section h2 {
+        letter-spacing: -3px;
+    }
+
+    .reflection-content h2 {
         letter-spacing: -3px;
     }
 
     footer {
-        padding-left: 20px;
-        padding-right: 20px;
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+        text-align: center;
+    }
+
+    footer p:last-child {
+        text-align: center;
     }
 }
+
