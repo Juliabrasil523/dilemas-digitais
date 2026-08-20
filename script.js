@@ -2,89 +2,92 @@
 // MENU MOBILE
 // ==============================
 
-function toggleMenu() {
-    const menu = document.querySelector(".nav-links");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-    menu.classList.toggle("active");
-}
+menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+
+    if (navLinks.classList.contains("active")) {
+        menuToggle.textContent = "✕";
+    } else {
+        menuToggle.textContent = "☰";
+    }
+});
 
 
-// Fecha o menu quando um link é clicado
+// Fecha o menu ao clicar em um link
 
 document.querySelectorAll(".nav-links a").forEach(link => {
-
     link.addEventListener("click", () => {
-
-        document
-            .querySelector(".nav-links")
-            .classList.remove("active");
-
+        navLinks.classList.remove("active");
+        menuToggle.textContent = "☰";
     });
-
 });
 
 
 // ==============================
-// PERGUNTAS PARA REFLEXÃO
+// REFLEXÕES
 // ==============================
 
-const questions = [
+const reflections = [
+    "Uma tecnologia eficiente não é necessariamente uma tecnologia justa. Devemos pensar em quem pode ser beneficiado e quem pode ser prejudicado.",
 
-    "Se uma tecnologia pode prejudicar algumas pessoas, ela deveria ser utilizada mesmo assim?",
+    "Antes de perguntar 'podemos criar?', também precisamos perguntar 'devemos criar?'.",
 
-    "Quem deve ser responsabilizado quando uma inteligência artificial toma uma decisão errada?",
+    "Privacidade não é um obstáculo para a inovação. É um direito que deve fazer parte dela.",
 
-    "Até onde uma empresa deveria poder utilizar os dados pessoais dos seus usuários?",
+    "Algoritmos podem tomar decisões, mas a responsabilidade pelas escolhas tecnológicas continua sendo humana.",
 
-    "A tecnologia deve ter limites definidos por governos?",
+    "Uma tecnologia verdadeiramente inovadora é aquela que melhora a vida das pessoas sem comprometer seus direitos.",
 
-    "É possível desenvolver tecnologia completamente livre de preconceitos?",
+    "O futuro da tecnologia depende das decisões que tomamos hoje. Por isso, ética e inovação precisam caminhar juntas.",
 
-    "Você aceitaria abrir mão de parte da sua privacidade em troca de mais segurança?",
-
-    "Quem deve decidir quais tecnologias são éticas: empresas, governos ou a sociedade?",
-
-    "Se algo é tecnicamente possível, isso significa que devemos fazer?",
-
-    "A inteligência artificial deveria tomar decisões importantes sozinha?",
-
-    "Como podemos garantir que novas tecnologias beneficiem toda a sociedade?"
+    "Nem todo avanço tecnológico representa progresso social. O verdadeiro progresso também considera dignidade, igualdade e justiça."
 ];
 
+const reflectionButton = document.getElementById("reflectionButton");
+const reflectionResult = document.getElementById("reflectionResult");
 
-// ==============================
-// GERAR PERGUNTA
-// ==============================
+reflectionButton.addEventListener("click", () => {
+    const randomIndex = Math.floor(Math.random() * reflections.length);
 
-function generateQuestion() {
-
-    const questionBox =
-        document.getElementById("question");
-
-    const random =
-        Math.floor(Math.random() * questions.length);
-
-    questionBox.style.opacity = "0";
+    reflectionResult.style.opacity = "0";
 
     setTimeout(() => {
-
-        questionBox.textContent =
-            questions[random];
-
-        questionBox.style.opacity = "1";
-
-    }, 250);
-}
+        reflectionResult.textContent = reflections[randomIndex];
+        reflectionResult.style.opacity = "1";
+    }, 200);
+});
 
 
 // ==============================
-// ANIMAÇÃO AO ROLAR A PÁGINA
+// ANIMAÇÃO AO APARECER NA TELA
 // ==============================
 
-const elements =
-    document.querySelectorAll(
-        ".principle, .example, .dilema-main"
-    );
-
+const cards = document.querySelectorAll(".principle-card, .question");
 
 const observer = new IntersectionObserver(
+    entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+cards.forEach(card => {
+    observer.observe(card);
+});
+
+
+// ==============================
+// EFEITO SUAVE NO RESULTADO
+// ==============================
+
+reflectionResult.style.transition = "opacity 0.2s ease";
