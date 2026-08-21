@@ -1,1 +1,1 @@
-# dilemas-ditais
+# dilemas-digitais
